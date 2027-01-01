@@ -1,0 +1,27 @@
+{
+  "$comment": "Copy to config/sites.config.json and list your own domains. Never commit private site lists if you prefer to keep them private.",
+  "defaultIndexNowKey": "",
+  "retiredDomains": [
+    "old-example-site.example"
+  ],
+  "sites": [
+    {
+      "domain": "acme-tools.example",
+      "brandRegex": "acme[- ]?tools|acmetools",
+      "gscProperty": "sc-domain:acme-tools.example",
+      "sitemapUrl": "https://acme-tools.example/sitemap.xml",
+      "localRepo": "/path/to/local/acme-tools",
+      "indexnowKeyPath": null,
+      "active": true
+    },
+    {
+      "domain": "widget-studio.example",
+      "brandRegex": "widget[- ]?studio|widgetstudio",
+      "gscProperty": "https://widget-studio.example/",
+      "sitemapUrl": "https://widget-studio.example/sitemap.xml",
+      "localRepo": null,
+      "indexnowKeyPath": "custom-indexnow-key.txt",
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-01-01T00:00:00Z",
+  "sites": {
+    "acme-tools.example": {
+      "domain": "acme-tools.example",
+      "brandRegex": "acme[- ]?tools|acmetools",
+      "rollingBranch": "seo/daily-rolling-draft",
+      "batches": [
+        {
+          "id": "2026-01-01-track4-meta-refresh",
+          "status": "watching",
+          "lane": "lane_b",
+          "track": "track_4",
+          "summary": "Aligned title/description/H1 on position 4-15 landing page to match high-impression non-brand query.",
+          "publishedAt": "2026-01-01",
+          "watchUntil": "2026-01-15",
+          "urls": [
+            "https://acme-tools.example/tools/pdf-merger"
+          ],
+          "baseline": {
+            "windowDays": 28,
+            "clicks": 140,
+            "impressions": 9200,
+            "ctr": 0.0152,
+            "position": 8.4
+          },
+          "checks": {
+            "lastRunAt": null,
+            "htmlStatus": "pending",
+            "trafficStatus": "waiting_for_data"
+          }
+        }
+      ]
+    }
+  }
+}

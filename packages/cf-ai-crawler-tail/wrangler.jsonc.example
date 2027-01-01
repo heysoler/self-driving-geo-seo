@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "ai-crawler-tail",
+  "account_id": "REPLACE_WITH_YOUR_CLOUDFLARE_ACCOUNT_ID",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-20",
+  "workers_dev": false,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CRAWLER_BUFFER",
+        "class_name": "AiCrawlerBufferDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["AiCrawlerBufferDO"]
+    }
+  ],
+  "vars": {
+    "INGEST_URL": "https://your-analytics-host.example/api/ai-crawlers-ingest",
+    "COLLECTOR_VERSION": "cf-tail-2.0.0-do-batch",
+    "FLUSH_INTERVAL_MS": "60000"
+  }
+}

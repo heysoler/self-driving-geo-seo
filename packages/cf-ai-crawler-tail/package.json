@@ -1,0 +1,10 @@
+{
+  "name": "cf-ai-crawler-tail",
+  "version": "1.0.0",
+  "description": "Cloudflare Tail Worker + Durable Object for multi-site AI crawler telemetry",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  }
+}

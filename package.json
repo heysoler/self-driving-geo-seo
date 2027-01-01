@@ -1,0 +1,19 @@
+{
+  "name": "self-driving-geo-seo",
+  "version": "1.0.0",
+  "description": "Open-source multi-site SEO & GEO (Generative Engine Optimization) toolkit: Agent Skill, GSC fleet monitor, bare-HTML GEO readiness auditor, incremental IndexNow pusher, and Cloudflare AI Crawler Tail Worker.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "gsc:auth": "node packages/gsc-fleet/auth-oauth.mjs",
+    "gsc:analytics": "node packages/gsc-fleet/fetch-gsc-analytics.mjs",
+    "gsc:analytics:update": "node packages/gsc-fleet/fetch-gsc-analytics.mjs --update-desk",
+    "gsc:inspect": "node packages/gsc-fleet/inspect-fleet.mjs",
+    "geo:audit": "node packages/geo-audit/audit-geo-readiness.mjs",
+    "indexnow:dry-run": "node packages/indexnow-fleet/push-all.mjs --dry-run",
+    "indexnow:push": "node packages/indexnow-fleet/push-all.mjs"
+  }
+}

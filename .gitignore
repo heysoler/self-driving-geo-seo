@@ -1,0 +1,28 @@
+# Secrets & local configs
+.env
+.env.*
+!.env.example
+config/sites.config.json
+packages/cf-ai-crawler-tail/wrangler.jsonc
+*.pem
+*.key
+*oauth*.json
+*service-account*.json
+*credentials*.json
+
+# Runtime state, reports & generated outputs
+state/
+reports/
+runs/
+data/
+output/
+keyword_desk.json
+gsc-analytics-latest.json
+gsc-analytics-latest.md
+
+# Dependencies & caches
+node_modules/
+.wrangler/
+__pycache__/
+*.pyc
+.DS_Store
