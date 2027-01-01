@@ -1,14 +1,61 @@
 # Self-Driving GEO & SEO
 
+<p align="center">
+  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a>
+</p>
+
 An open-source, multi-site **SEO + GEO (Generative Engine Optimization)** toolkit and AI Coding Agent Skill.
 
-It combines a human-gated 4-step SEO/GEO operating loop (`Find → Draft → You Publish → 14-Day Watch`) with zero-dependency Python & Node.js CLIs and a Cloudflare Tail Worker for real-time AI crawler telemetry.
+It combines a human-gated 4-step operating loop (`Find → Draft → You Publish → 14-Day Watch`) with zero-dependency Python & Node.js CLIs and a Cloudflare Tail Worker for real-time AI crawler telemetry.
 
 ---
 
-## Architecture
+## System Architecture
 
+```mermaid
+flowchart LR
+    subgraph S0["Stage 0 · Launch"]
+      V["Keyword & Monetization Gate"] --> L["Day-1 GEO Baseline\n(robots.txt, /llms.txt, SSR pricing)"]
+    end
+
+    subgraph S1["Step 1 · Find"]
+      GSC["packages/gsc-fleet\nGSC Analytics & URL Inspection"]
+      GEO["packages/geo-audit\nBare-HTML GEO Readiness"]
+      TAIL["packages/cf-ai-crawler-tail\nCloudflare Tail Worker + DO"]
+    end
+
+    subgraph S2["Step 2 · Draft"]
+      SKILL["skill/self-driving-geo-seo\nLane A (Mechanical/GEO)\nLane B (Copy Alignment)"]
+      BRIEF["scripts/gsc_article_brief.py\nPos 1–30 Cannibalization Gate"]
+      PRB["scripts/prompt_research_bridge.py\n4-Engine Buyer Prompts"]
+    end
+
+    subgraph S3["Step 3 · You Publish"]
+      GATE["Human Review & Merge\n(seo/daily-rolling-draft)"]
+      IDX["packages/indexnow-fleet\nIncremental IndexNow Push"]
+    end
+
+    subgraph S4["Step 4 · 14-Day Watch"]
+      WATCH["scripts/watch_guardrail.py\nGooglebot <head> & Traffic Guardrail"]
+    end
+
+    S0 --> S1
+    GSC --> SKILL
+    GEO --> SKILL
+    TAIL --> SKILL
+    SKILL --> GATE
+    BRIEF --> GATE
+    PRB --> SKILL
+    GATE --> IDX
+    GATE --> WATCH
+    WATCH -.->|"Alert / Traffic Drop Triage"| S1
 ```
+
+---
+
+## Repository Layout
+
+```text
 self-driving-geo-seo/
 ├── skill/self-driving-geo-seo/      # Agent Skill (Antigravity / Claude Code / Cursor)
 │   ├── SKILL.md                     # Core rules, 4-step loop, guardrails
@@ -54,6 +101,28 @@ self-driving-geo-seo/
 
 5. **Real-Time AI Crawler Telemetry (`packages/cf-ai-crawler-tail/`)**
    - Cloudflare Tail Worker + SQLite Durable Object (`AiCrawlerBufferDO`) classifying `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `DeepSeekBot`, `GrokBot`, `CCBot`, and machine-discovery files, flushing 1 batched POST per minute to your own ingest endpoint.
+
+---
+
+## Sample Audit Output
+
+Example summary produced by `npm run geo:audit` (bare-HTML, zero JS execution):
+
+```markdown
+| Site | Domain | Score | GPTBot | CCBot | robots.txt | Home Words | Pricing SSR / Table | /llms.txt | Flags |
+|---|---|---:|---|---|---|---|---|---|---|
+| widget-studio | widget-studio.example | 55 | 200 | 403 | CF-Managed | 320 | No $ / No table | 404 | cf-managed-robots, thin-ssr, no-llms |
+| acme-tools | acme-tools.example | 100 | 200 | 200 | 200 OK | 1,480 | $9+ / <table> OK | 200 / 200 | clean |
+```
+
+Example Track 4 Quick Wins produced by `npm run gsc:analytics:update`:
+
+```markdown
+| Site | Page | Impressions | Clicks | CTR | Avg Pos | Opportunity Score |
+|---|---|---:|---:|---:|---:|---:|
+| acme-tools.example | /tools/pdf-merger | 9,200 | 140 | 1.52% | 8.4 | 742 |
+| widget-studio.example | /templates/invoice-maker | 4,650 | 48 | 1.03% | 11.2 | 518 |
+```
 
 ---
 
